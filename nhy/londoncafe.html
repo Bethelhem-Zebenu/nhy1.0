@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>London cafe</title>
+
+
+  <link href="../nhy/assets/img/favicon.png" rel="icon">
+  <link href="../london-menu/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="../london-menu/assets/vendor/bootstrap copy/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="../london-menu/assets/vendor/bootstrap-icons copy/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="../london-menu/assets/vendor/aos copy/aos.css" rel="stylesheet">
+
+  <!-- GLightbox -->
+  <link href="../london-menu/assets/vendor/glightbox copy/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link href="../london-menu/assets/vendor/swiper copy/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="../london-menu/assets/css/main.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --navy:#070f20; --navy-2:#0b1730; --navy-3:#12214a;
+  --gold:#c9a45c; --gold-soft:#e0c88f; --ivory:#f1ece0; --muted:#a9b0c0;
+  --serif:'Cormorant Garamond','Garamond','Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--navy);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,15,32,.93);backdrop-filter:blur(10px);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(201,164,92,.65),transparent) 1}
+nav{max-width:1200px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:1.35rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-soft)}
+nav ul{display:flex;gap:44px;list-style:none;margin:0;padding:0;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+nav ul a{color:var(--ivory);padding-bottom:4px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+nav ul a:hover{color:var(--gold);border-color:var(--gold)}
+.btn{display:inline-block;padding:15px 40px;border:1px solid rgba(201,164,92,.7);color:var(--gold-soft);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;background:transparent;cursor:pointer;font-family:var(--sans);transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:var(--navy)}
+.btn.solid{background:var(--gold);color:var(--navy);font-weight:500}
+.btn.solid:hover{background:var(--gold-soft)}
+
+/* hero: half text, half image */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
+.hero-text{position:relative;display:flex;flex-direction:column;justify-content:center;padding:80px clamp(40px,7vw,110px);background:radial-gradient(ellipse at 20% 15%,rgba(201,164,92,.10),transparent 55%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%)}
+.hero-text::before{content:"";position:absolute;inset:22px;border:1px solid rgba(201,164,92,.28);pointer-events:none}
+.hero-text>*{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rule{position:relative;width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 0 36px}
+.rule::before{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
+.hero .rule{margin-left:-6px}
+.eyebrow{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin:0 0 26px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.8rem,5.2vw,5rem);line-height:1.08;margin:0 0 30px;letter-spacing:.02em}
+.hero h1 em{font-style:italic;font-weight:400;background:linear-gradient(100deg,#b8923f,#f0dba4 50%,#b8923f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:440px;color:var(--muted);font-size:1.05rem;margin:0 0 42px}
+.hero .actions{display:flex;gap:18px;flex-wrap:wrap}
+.hero-img{position:relative;background:linear-gradient(200deg,var(--navy-3),var(--navy) 85%);overflow:hidden;border-left:1px solid rgba(201,164,92,.5)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* image / menu slots */
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px;color:var(--muted)}
+.hero-img .slot{position:absolute;inset:22px;border:1px solid rgba(201,164,92,.45)}
+.has .slot{display:none}
+.slot strong{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--gold-soft)}
+.slot span{font-size:.9rem;max-width:300px}
+.slot label{margin-top:6px}
+.slot input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* sections */
+section{padding:110px 28px}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4vw,3.3rem);line-height:1.1;margin:0 0 26px;letter-spacing:.06em}
+.center{text-align:center}
+.center .rule{margin-left:auto;margin-right:auto}
+
+.about{background:var(--navy-2)}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.about p{color:var(--muted);font-size:1.05rem;margin:0 0 18px;max-width:520px}
+.facts{display:grid;gap:0;border-top:1px solid rgba(201,164,92,.35)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid rgba(201,164,92,.35);font-size:1rem}
+.facts dt{font-family:var(--serif);font-size:1.35rem;color:var(--gold-soft)}
+.facts dd{margin:0;color:var(--muted);text-align:right}
+dl.facts{margin:0}
+
+/* menu */
+.menu-frame{margin:56px auto 0;max-width:100%;min-height:520px;position:relative;border:1px solid var(--gold);padding:14px;background:var(--navy-2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.menu-frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,164,92,.3);pointer-events:none}
+.menu-inner{min-height:494px;display:flex;align-items:center;justify-content:center;background:var(--navy);position:relative}
+.menu-inner img{display:block;width:100%;height:auto}
+.menu-inner{padding:clamp(24px,5vw,56px);text-align:left}
+.menu-note{font-size:.82rem;color:var(--muted);margin-top:16px;text-align:center}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.quote{padding:140px 28px;background:radial-gradient(ellipse at 50% 50%,rgba(201,164,92,.08),transparent 60%),var(--navy)}
+.quote .rule{margin-bottom:44px}
+blockquote{margin:0 auto 28px;max-width:820px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.35;color:var(--gold-soft)}
+cite{font-style:normal;font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+footer small{display:block;margin-top:14px;font-family:var(--sans);font-size:.64rem;letter-spacing:.28em;color:var(--muted)}
+
+/* reservations */
+.rform{max-width:760px;margin:0 auto;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.rform .full{grid-column:1/-1}
+.rform label,.rform legend{display:block;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;padding:0}
+.rform input,.rform select,.rform textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(201,164,92,.45);border-radius:0;color:var(--ivory);font:300 1.05rem var(--sans);padding:8px 0 10px;transition:border-color .3s,box-shadow .3s}
+.rform input:focus,.rform select:focus,.rform textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 1px 0 var(--gold-soft)}
+.rform textarea{resize:vertical;min-height:84px}
+.rform ::placeholder{color:rgba(169,176,192,.6)}
+.rform option,.rform optgroup{background:#0b1730;color:var(--ivory)}
+.rform fieldset{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 20px;border:1px solid rgba(201,164,92,.45);color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:none;transition:background .25s,color .25s,border-color .25s}
+.chips label:hover span{border-color:var(--gold)}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.rform .submit{grid-column:1/-1;text-align:center;margin-top:8px}
+.reserve .rnote{min-height:1.5em;margin:24px auto 0;font-size:.9rem;color:var(--gold-soft)}
+@media (max-width:700px){.rform{grid-template-columns:1fr;gap:28px}}
+
+/* reservations */
+.reserve{background:var(--navy-2);text-align:center}
+.reserve p{color:var(--muted);max-width:520px;margin:0 auto 38px;font-size:1.05rem}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:900px;margin:70px auto 0;text-align:center}
+.info h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--gold-soft);margin:0 0 8px}
+.info p{margin:0;font-size:.95rem}
+
+footer{padding:44px 28px calc(44px + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid rgba(201,164,92,.25);color:var(--gold);font-family:var(--serif);font-size:.95rem;letter-spacing:.4em}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{order:-1;min-height:46vh;border-left:0;border-bottom:1px solid rgba(201,164,92,.35)}
+  .hero-text{padding:56px 28px 64px}
+  .about .wrap{grid-template-columns:1fr;gap:40px}
+  .info{grid-template-columns:1fr;gap:30px}
+  section{padding:80px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#top">London Cafe</a>
+    <ul>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reserve">Reservations</a></li>
+    </ul>
+    <a class="btn" href="#reserve">Book a table</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="rule"></div>
+      <div class="eyebrow">Fine Dining</div>
+      <h1>An evening worth <em>savouring</em></h1>
+      <p>Seasonal cooking and attentive service, in a dining room made for long conversations.</p>
+      <div class="actions">
+        <a class="btn solid" href="#reserve">Reserve a table</a>
+        <a class="btn" href="#menu">View the menu</a>
+      </div>
+    </div>
+    <div class="hero-img" id="heroImg">
+    
+           <img src="images/londonhero.jpg" alt="london cafe">
+          
+    </div>
+  </div>
+
+  <section class="about" id="story">
+    <div class="wrap">
+      <div>
+        <div class="rule"></div>
+        <div class="eyebrow">Since the first service</div>
+        <h2>Our story</h2>
+        <p>London cafe was built around a simple belief: a meal should slow the evening down. Every plate is prepared to order, from ingredients chosen that morning.</p>
+        <p>Whether it is an anniversary or an ordinary Thursday, we set the table the same way, with care.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Open</dt><dd>Monday to Sunday<br>7:00 pm – 1:00 am</dd></div>
+        <div><dt>Sunday Brunch at our Alem cinema branch</dt><dd>Friday to Sunday<br>11:00 pm – 3:00 pm</dd></div>
+        <div><dt>Private dining</dt><dd>Up to 24 guests</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap center">
+      <div class="rule"></div>
+      <blockquote>“Good food, soft light and unhurried company, in exactly the right measure.”</blockquote>
+      <cite>Our philosophy</cite>
+    </div>
+  </section>
+
+  <section id="menu" >
+    <div class="wrap center">
+      <div class="rule"></div>
+      <div class="eyebrow">Seasonal · À la carte</div>
+      <h2>Our Menus</h2>
+      <div class="menu-frame">
+        <div class="menu-inner" id="menuBox">
+
+
+        <section id="menu" class="portfolio section">
+
+    
+     
+
+      <div class="container">
+
+        <div class="menu-glass-container">
+
+          <!-- Menu cards -->
+          <div class="row gx-5 gy-5 px-2 justify-content-center menu-row">
+            
+
+            <!-- PACE MENU -->
+            <div class="col-4 col-lg-4 portfolio-item">
+              <a href="../london-menu/pace.html" class="book-wrapper">
+
+                <div class="book-page page-1"></div>
+                <div class="book-page page-2"></div>
+                <div class="book-page page-3"></div>
+                <div class="book-page page-4"></div>
+
+                <div class="book-cover">
+                  <div class="image-box">
+                    <img
+                      src="../london-menu/assets/img/pace.webp"
+                      class="img-fluid"
+                      alt="PACE Menu"
+                    >
+                  </div>
+
+                  <div class="label-banner">
+                    PACE Menu
+                  </div>
+                </div>
+
+              </a>
+            </div>
+
+
+            <!-- CAFE MENU -->
+            <div class="col-4  col-lg-4 portfolio-item">
+              <a href="../london-menu/lvip.html" class="book-wrapper">
+
+                <div class="book-page page-1"></div>
+                <div class="book-page page-2"></div>
+                <div class="book-page page-3"></div>
+                <div class="book-page page-4"></div>
+
+                <div class="book-cover">
+                  <div class="image-box">
+                    <img
+                      src="../london-menu/assets/img/lvip.webp"
+                      class="img-fluid"
+                      alt="Cafe Menu"
+                    >
+                  </div>
+
+                  <div class="label-banner">
+                    Cafe Menu
+                  </div>
+                </div>
+
+              </a>
+            </div>
+
+
+            <!-- PATIO MENU -->
+            <div class="col-4 col-lg-4 portfolio-item">
+              <a href="../london-menu/patio.html" class="book-wrapper">
+
+                <div class="book-page page-1"></div>
+                <div class="book-page page-2"></div>
+                <div class="book-page page-3"></div>
+                <div class="book-page page-4"></div>
+
+                <div class="book-cover">
+                  <div class="image-box">
+                    <img
+                      src="../london-menu/assets/img/patio.webp"
+                      class="img-fluid"
+                      alt="Patio Menu"
+                    >
+                  </div>
+
+                  <div class="label-banner">
+                    Patio Menu
+                  </div>
+                </div>
+
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+        </div>
+      </div>
+      <p class="menu-note">Menu changes with the season. Please tell us about any allergies when booking.</p>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve">
+    <div class="wrap">
+      <div class="rule" style="margin-left:auto;margin-right:auto"></div>
+      <div class="eyebrow">Reservations</div>
+      <h2>Reserve your table</h2>
+      <p>Book by phone, email or fill out the form below and we will confirm within a few hours.</p>
+      <a class="btn solid" href="tel:+251997211870">Call to book</a>
+      <div class="info">
+        <div><h3>Address</h3><p>ddis Ababa<br>Ethiopia</p></div>
+        <div><h3>Phone</h3><p>+251 997 211 870</p></div>
+        <div><h3>Email</h3><p>Londoncafe@gmail.com</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="reserve" id="reserve">
+    <div class="wrap">
+          
+     
+      <p>Complete the form below and we will confirm your booking within a few hours.</p>
+      <form class="rform" id="rform" novalidate>
+        <div><label for="guest_name">Full name</label><input id="guest_name" name="guest_name" type="text" autocomplete="name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div><label for="guests">Guests</label>
+          <select id="guests" name="guests" required>
+            <option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 or more (we will call you)</option>
+          </select></div>
+        <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+        <div><label for="time">Time</label>
+          <select id="time" name="time" required>
+            <option value="" disabled selected>Select a time</option>
+            <optgroup label="Lunch"><option>12:00 pm</option><option>12:30 pm</option><option>1:00 pm</option><option>1:30 pm</option><option>2:00 pm</option><option>2:30 pm</option></optgroup>
+            <optgroup label="Dinner"><option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option><option>9:30 pm</option><option>10:00 pm</option></optgroup>
+          </select></div>
+        <fieldset class="full">
+          <legend>Allergies &amp; dietary needs</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="allergen" value="Nuts"><span>Nuts</span></label>
+            <label><input type="checkbox" name="allergen" value="Peanuts"><span>Peanuts</span></label>
+            <label><input type="checkbox" name="allergen" value="Dairy"><span>Dairy</span></label>
+            <label><input type="checkbox" name="allergen" value="Gluten"><span>Gluten</span></label>
+            <label><input type="checkbox" name="allergen" value="Shellfish"><span>Shellfish</span></label>
+            <label><input type="checkbox" name="allergen" value="Eggs"><span>Eggs</span></label>
+            <label><input type="checkbox" name="allergen" value="Fish"><span>Fish</span></label>
+            <label><input type="checkbox" name="allergen" value="Soy"><span>Soy</span></label>
+            <label><input type="checkbox" name="allergen" value="Vegetarian"><span>Vegetarian</span></label>
+            <label><input type="checkbox" name="allergen" value="Vegan"><span>Vegan</span></label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="allergy_other">Other allergies or details</label><textarea id="allergy_other" name="allergy_other" rows="2" placeholder="Please tell us how severe, so the kitchen can prepare"></textarea></div>
+        <div class="full"><label for="notes">Special requests</label><textarea id="notes" name="notes" rows="2" placeholder="An anniversary, a quiet table, a high chair…"></textarea></div>
+        <div class="submit"><button class="btn solid" type="submit">Request reservation</button></div>
+      </form>
+    
+    </div>
+  </section>
+
+<style>
+
+
+.map {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg2);
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.pin-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.pin-label span {
+  opacity: .7;
+}
+
+@media (max-width: 768px) {
+  .map {
+    height: 320px;
+  }
+}
+
+
+</style>
+<section id="map" style="padding-top:0">
+  <div class="wrap">
+
+    <h2>Getting here</h2>
+    <p class="lede">Look for the warm glow and our brass lions.</p>
+
+    <div class="map">
+      <iframe
+        src="https://maps.google.com/maps?q=London+Cafe,+Addis+Ababa&ll=8.995,38.785&z=13&output=embed"
+        width="100%"
+        height="420"
+        style="border:0; display:block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="London Cafe location map">
+      </iframe>
+    </div>
+
+    <div class="pin-label">
+      <b>London Cafe</b>
+      <span>Addis Ababa, Ethiopia</span>
+      <a
+        class="btn"
+        href="https://www.google.com/maps/search/?api=1&query=London+Cafe+Addis+Ababa+Ethiopia"
+        target="_blank"
+        rel="noopener">
+        Get directions
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer>London cafe and satellite restaurants<small><a href="index.html">Visit NHY</a>  </small></footer>
+
+ <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- Main JavaScript -->
+  <script src="assets/js/main.js" defer></script>
+
+
+
+</body>
+</html>
+

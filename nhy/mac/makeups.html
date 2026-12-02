@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAC × NHY | The Makeup Edit</title>
+<link rel="shortcut icon" type="image/x-icon" href="../images/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Noto+Serif+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cot:#FFF7F5;--cot2:#FCE9E8;--esp:#3B1F2B;--terra:#C96F86;--rose:#F2B6BF;--gold:#D4A373;--ruby:#B0305A;--ease:cubic-bezier(.22,1,.36,1);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--amh:'Noto Serif Ethiopic',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cot:#2A1620;--cot2:#37202B;--esp:#FFF1EE}}
+:root[data-theme="dark"]{--cot:#2A1620;--cot2:#37202B;--esp:#FFF1EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cot);color:var(--esp);font:300 16px/1.75 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.amh{font-family:var(--amh);color:var(--terra);font-size:22px}
+.btn{position:relative;display:inline-block;overflow:hidden;padding:15px 38px;border:1px solid var(--terra);background:transparent;color:var(--esp);font:500 13px var(--sans);letter-spacing:.12em;border-radius:40px;z-index:0;cursor:pointer;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--terra),var(--ruby));transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:sheen 3.6s ease-in-out infinite}
+.btn:hover{color:#fff}.btn:hover::before{transform:none}
+.btn.fill{background:var(--ruby);border-color:var(--ruby);color:#fff}
+@keyframes sheen{60%,100%{left:130%}}
+.ln{display:block;overflow:hidden;padding-bottom:.14em}.ln>span{display:inline-block}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 4vw 14px;background:color-mix(in srgb,var(--cot) 80%,transparent);backdrop-filter:blur(10px)}
+.logo{font:600 24px var(--serif);letter-spacing:.2em}
+header nav a{margin-left:26px;font-size:12px;letter-spacing:.1em;position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--terra);transform:scaleX(0);transition:transform .5s var(--ease)}
+header nav a:hover::after{transform:scaleX(1)}
+@media(max-width:760px){header nav a:not(.res){display:none}}
+
+.hero{position:relative;margin:78px 3vw 0;height:calc(100svh - 96px);min-height:520px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,var(--rose),var(--terra) 55%,var(--ruby))}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(59,31,43,.72),rgba(59,31,43,.15) 65%,transparent)}
+.hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;color:#FFF7F5}
+.hl{font-size:clamp(46px,7vw,110px);font-style:italic;margin-bottom:18px}
+.hero-in .amh{color:var(--rose)}
+.hero-in p{max-width:420px;margin:14px 0 30px}
+.spark{position:absolute;z-index:2;width:26px;height:26px;pointer-events:none;color:#fff;opacity:.85}
+.spark svg{width:100%;height:100%;fill:currentColor}
+
+.mq{overflow:hidden;white-space:nowrap;padding:26px 0;border-block:1px solid var(--rose);margin-top:40px}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font:italic 500 34px var(--serif);color:var(--terra)}
+.mq i{font-style:normal;color:var(--gold);margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* suggested looks */
+.looks{padding:110px 0 20px}
+.chiprow{display:flex;gap:12px;margin:26px 0 8px;overflow-x:auto;padding:4px 2px 12px}
+.lbl{font-size:11px;letter-spacing:.18em;color:var(--terra);margin-top:14px}
+.tone{display:flex;align-items:center;gap:10px}
+.tone .dot{width:20px;height:20px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 1px var(--rose)}
+.look{margin-top:22px;padding:34px 26px;border:1px solid var(--rose);border-radius:0;background:var(--cot2);text-align:center}
+.look h3{font-size:clamp(34px,4.4vw,58px);font-style:italic}
+.look .d{font-size:13px;opacity:.78;margin:8px auto 22px;max-width:420px}
+.items{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}
+.items li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1/1;padding:10px 6px;border-radius:0;background:var(--cot);border:1px solid var(--rose)}
+.items .sw{width:40px;height:40px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px var(--cot),0 0 0 4px var(--gold);transition:background .6s var(--ease);margin-bottom:4px}
+.items small{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--terra)}
+.items b{display:block;font:500 16px var(--serif);line-height:1.1}
+.items span.n{font-size:10px;opacity:.7;line-height:1.2}
+@media(max-width:800px){.look{padding:26px 14px}.items{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}}
+
+.studios{padding:90px 0 40px}
+.sec-h{font-size:clamp(38px,5.4vw,76px);font-style:italic;margin-bottom:10px}
+.studio{--c:#B0305A;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:90px}
+.studio:nth-of-type(even) .stage{order:2}
+.stage{position:relative;aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;background:var(--cot2);display:grid;place-items:center;overflow:hidden;animation:morph 14s ease-in-out infinite}
+@keyframes morph{50%{border-radius:55% 45% 48% 52%/46% 56% 44% 54%}}
+.wash{position:absolute;width:62%;height:62%;border-radius:50%;background:var(--c);opacity:.28;filter:blur(30px);transition:background .7s var(--ease)}
+.ring{position:absolute;width:20%;height:20%;border-radius:50%;border:2px solid var(--c);opacity:0}
+.stage svg{position:relative;width:62%;overflow:visible;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.c{fill:var(--c);transition:fill .7s var(--ease)}
+.info h2{font-size:clamp(34px,4.6vw,60px);font-style:italic}
+.info .fin{font-size:12px;letter-spacing:.16em;color:var(--terra);margin:6px 0 20px}
+.sname{font:500 30px var(--serif);min-height:40px}
+.sdesc{font-size:14px;opacity:.75;margin-bottom:22px;min-height:24px}
+.shades{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.sh{width:46px;height:46px;border-radius:50%;background:var(--sc);border:2px solid var(--cot);box-shadow:0 0 0 1px var(--rose);cursor:pointer;transition:transform .5s var(--ease),box-shadow .4s}
+.sh:hover{transform:translateY(-5px) scale(1.1)}
+.sh[aria-pressed="true"]{box-shadow:0 0 0 2px var(--esp);transform:scale(1.18)}
+@media(max-width:800px){.studio{grid-template-columns:1fr;gap:30px}.studio:nth-of-type(even) .stage{order:0}.stage{max-width:360px;margin:0 auto}}
+
+.shop{padding:110px 0 100px;background:var(--cot2);margin-top:90px}
+.areas{display:flex;gap:12px;margin:34px 0 20px;overflow-x:auto;padding:4px 2px 12px}
+.area{flex:0 0 auto;padding:11px 24px;border:1px solid var(--terra);border-radius:30px;background:transparent;color:var(--esp);font:500 11px var(--sans);letter-spacing:.14em;cursor:pointer;transition:background .4s,color .4s,transform .4s var(--ease)}
+.area:hover{transform:translateY(-3px)}
+.area[aria-pressed="true"]{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.count{font-size:12px;letter-spacing:.14em;margin-bottom:26px;color:var(--terra)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{--c:#B0305A;position:relative;overflow:hidden;border:1px solid var(--rose);border-radius:0;aspect-ratio:1/1;padding:74px 12px 12px;background:var(--cot);cursor:pointer;text-align:center;transition:transform .6s var(--ease),box-shadow .6s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(176,48,90,.18)}
+.card .sw{position:absolute;top:16px;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--cot),0 0 0 4px var(--rose);transition:transform .7s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:circle(0 at 50% 18%);transition:clip-path .9s var(--ease)}
+.card.on::before,.card:hover::before{clip-path:circle(150% at 50% 18%)}
+.card:hover .sw,.card.on .sw{transform:scale(1.14) rotate(12deg)}
+.card>*{position:relative}
+.card h3{font-size:17px;line-height:1.15}.card p{font-size:10.5px;line-height:1.4;letter-spacing:.03em;opacity:.8;margin-top:4px}
+.card .tag{display:block;font:500 9px var(--sans);letter-spacing:.16em;color:var(--terra);margin-bottom:3px}
+.card:hover h3,.card:hover p,.card:hover .tag,.card.on h3,.card.on p,.card.on .tag{color:#fff}
+.card[hidden]{display:none}
+
+.band{background:linear-gradient(120deg,var(--terra),var(--ruby));color:#fff;padding:100px 0;text-align:center}
+footer{background:#2A1620;color:var(--rose);text-align:center;padding:30px 30px 110px;font-size:12px;letter-spacing:.12em}
+
+#tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;transform:translate(-50%,140%);display:flex;align-items:center;gap:14px;padding:10px 22px;border-radius:40px;background:color-mix(in srgb,var(--cot) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--rose);box-shadow:0 10px 30px rgba(176,48,90,.2);font:500 11px var(--sans);letter-spacing:.14em;white-space:nowrap;transition:transform .8s var(--ease)}
+#tray.on{transform:translate(-50%,0)}
+#tray i{width:26px;height:26px;border-radius:50%;border:2px solid var(--cot);box-shadow:0 0 0 1px var(--rose);transition:background .6s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="#top" class="logo">M·A·C</a>
+ <nav><a href="looks.html">Home</a><a href="#looks">Looks</a><a href="#lips">Lips</a><a href="#eyes">Eyes</a><a href="#skin">Foundation</a><a href="#shop" class="res">Full edit</a></nav></header>
+
+<div class="hero" id="top">
+ <video id="film" autoplay muted loop playsinline poster="images/hero-poster.webp"><source src="images/hero.mp4" type="video/mp4"></video>
+ <div class="hero-in">
+  <h1 class="hl"><span class="ln"><span>Soft power,</span></span><span class="ln"><span>bold color</span></span></h1>
+  <p class="fade">Find your lips, eyes and foundation shade in the MAC × NHY edit, made for every glow in Addis Ababa.</p>
+  <div class="fade"><a href="#looks" class="btn fill">FIND MY LOOK</a></div>
+ </div>
+ <span class="spark" style="left:46%;top:18%"><svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></span>
+ <span class="spark" style="left:62%;top:64%;width:18px;height:18px"><svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></span>
+ <span class="spark" style="left:80%;top:26%;width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></span>
+</div>
+
+
+
+<section class="looks" id="looks"><div class="wrap">
+ <h2 class="sec-h rv">Suggested looks</h2>
+ <p class="rv" style="max-width:520px">Choose an occasion and your skin tone. We match foundation, eyes, lips and blush so the whole look works together.</p>
+ <div class="lbl">OCCASION</div>
+ <div class="chiprow" id="occ" role="group" aria-label="Occasion"></div>
+ <div class="lbl">SKIN TONE</div>
+ <div class="chiprow" id="tones" role="group" aria-label="Skin tone"></div>
+ <div id="deepwrap" hidden>
+  <div class="lbl">DEEP &amp; BLACK SKIN · 5 FOUNDATION SHADES</div>
+  <div class="chiprow" id="deep" role="group" aria-label="Deep foundation shade"></div>
+ </div>
+ <div class="look">
+  <div>
+   <h3 id="lk-t"></h3>
+   <p class="d" id="lk-d"></p>
+   <ul class="items" id="lk-l"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="studios"><div class="wrap">
+ <h2 class="sec-h rv">Choose your shade</h2>
+ <p class="rv" style="max-width:480px">Tap a shade and watch the product change. Colors are on-screen approximations.</p>
+ <div id="studios"></div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+ <h2 class="sec-h rv">The full makeup edit</h2>
+ <p class="rv" style="max-width:480px">Skin, eyes, lips, cheeks, brows and tools. Tap a card to bloom.</p>
+ <div class="areas" id="areas" role="group" aria-label="Makeup category"></div>
+ <div class="count" id="count"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<footer>MAC COSMETICS × NHY ETHIOPIA</footer>
+<div id="tray" aria-live="polite"><span>YOUR LOOK</span><i id="t-lips"></i><i id="t-eyes"></i><i id="t-skin"></i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,g=window.gsap&&!rm;
+var SP='<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>';
+ 
+/* ---------- suggested looks ---------- */
+var OC=[
+['Formal','Polished and confident for galas, ceremonies and black-tie nights.'],
+['Casual','Easy, fresh color for errands, coffee and weekends.'],
+['Office','Professional and soft, made to last a full working day.'],
+['Evening','Rich, dramatic color for dinners and dancing.'],
+['Wedding guest','Romantic and photo-ready, flattering in daylight and flash.'],
+['Brunch','Bright, glowy and playful for long lunches and good company.']];
+var LE={ST:['Satin Taupe','#8A6A5E'],WW:['Woodwinked','#B58A5A'],ES:['Espresso','#4A3028'],MU:['Mulch','#7A4A3A'],CR:['Cranberry','#8A2F4A'],PA:['Parfait Amour','#8A6FA0']};
+var LL={RW:['Ruby Woo','#9E1B24'],VT:['Velvet Teddy','#B8705E'],WH:['Whirl','#A5675F'],DV:['Diva','#6B1A2E'],CY:['Candy Yum-Yum','#E5527E'],MO:['Mocha','#A0584A'],PK:['Powder Kiss','#C0675A'],ME:['Mehr','#B5686A']};
+var LB={DA:['Dainty','#F0A89A'],PM:['Pinch Me','#E58FA0'],FF:['Fashion Frenzy','#C45A6A'],PO:['Peaches','#E8896A'],RA:['Raizin','#8A3A4A'],BP:['Burnt Pepper','#B5503A']};
+/* per tone, per occasion: eye, lip, blush */
+var TN=[['Fair','#EBC3A1','NC15'],['Light','#D9A47E','NC30'],['Medium','#B87E58','NC42'],['Deep','#8A5A3E','NW45']];
+var DP=[['NW45','#8A5A3E'],['NW47','#7A4D36'],['NC50','#6E452F'],['NW53','#5E3A29'],['NW55','#4A2E22']];
+var LK=[
+['ST,RW,DA','WW,ME,PM','ST,VT,DA','CR,DV,FF','PA,PK,PM','WW,CY,PM'],
+['ST,RW,FF','WW,WH,PM','MU,VT,DA','CR,DV,FF','PA,PK,FF','WW,CY,DA'],
+['ES,RW,FF','WW,MO,PO','MU,WH,PO','CR,DV,RA','PA,ME,FF','WW,CY,PO'],
+['ES,DV,RA','WW,MO,BP','MU,WH,BP','CR,RW,RA','PA,CY,FF','WW,CY,BP']];
+var st={o:0,t:1,d:0};
+function chips(el,arr,fn,key){
+  el.innerHTML=arr.map(function(a,i){return '<button class="area tone" type="button" data-i="'+i+'" aria-pressed="false">'+fn(a)+'</button>'}).join('');
+}
+chips($('#occ'),OC,function(a){return a[0].toUpperCase()});
+chips($('#tones'),TN,function(a){return '<span class="dot" style="--sc:'+a[1]+'"></span>'+a[0].toUpperCase()});
+chips($('#deep'),DP,function(a){return '<span class="dot" style="--sc:'+a[1]+'"></span>'+a[0]});
+function press(el,i){[].forEach.call(el.children,function(b,k){b.setAttribute('aria-pressed',k===i)})}
+function look(){
+  var o=OC[st.o],t=TN[st.t],deep=st.t===3,f=deep?DP[st.d]:[t[2],t[1]];
+  var p=LK[st.t][st.o].split(','),e=LE[p[0]],l=LL[p[1]],b=LB[p[2]];
+  press($('#occ'),st.o);press($('#tones'),st.t);press($('#deep'),st.d);
+  $('#deepwrap').hidden=!deep;
+  $('#lk-t').textContent=o[0]+' · '+t[0]+' skin';
+  $('#lk-d').textContent=o[1];
+  var rows=[['FOUNDATION','Studio Fix Fluid',f[0],f[1]],['EYES','Eye Shadow',e[0],e[1]],['LIPS','Lipstick',l[0],l[1]],['BLUSH','Powder Blush',b[0],b[1]]];
+  $('#lk-l').innerHTML=rows.map(function(r){return '<li><span class="sw" style="--sc:'+r[3]+'"></span><div><small>'+r[0]+'</small><b>'+r[2]+'</b></div><span class="n">'+r[1]+'</span></li>'}).join('');
+  if(g)gsap.fromTo('#lk-l li',{y:14,opacity:0},{y:0,opacity:1,duration:.7,stagger:.08,ease:'expo.out',clearProps:'transform,opacity'});
+}
+$('#occ').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.o=+b.dataset.i;look()}});
+$('#tones').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.t=+b.dataset.i;look()}});
+$('#deep').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.d=+b.dataset.i;look()}});
+look();
+
+/* ---------- shade studios: [name, hex, note] ---------- */
+var ST=[
+{id:'lips',t:'Lips',fin:'LIPSTICK · MATTE, CREME & RETRO',sh:[['Ruby Woo','#9E1B24','Retro matte · the iconic blue-red'],['Velvet Teddy','#B8705E','Matte · warm, peachy nude'],['Whirl','#A5675F','Creme · soft rosy brown'],['Diva','#6B1A2E','Matte · deep berry'],['Candy Yum-Yum','#E5527E','Matte · bold bright pink'],['Mocha','#A0584A','Matte · rich brown nude']],
+ svg:'<svg viewBox="0 0 200 240"><rect x="70" y="150" width="60" height="74" rx="8" fill="#3B1F2B"/><rect x="64" y="138" width="72" height="16" rx="4" fill="#D4A373"/><path class="c" d="M78 140V84Q78 62 100 48Q122 62 122 84V140Z"/><path d="M88 130V86Q90 72 98 64" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'},
+{id:'eyes',t:'Eyes',fin:'EYE SHADOW · SATIN & MATTE',sh:[['Satin Taupe','#8A6A5E','Frost · cool brown taupe'],['Woodwinked','#B58A5A','Satin · golden copper'],['Espresso','#4A3028','Matte · deep brown'],['Mulch','#7A4A3A','Matte · red brown'],['Cranberry','#8A2F4A','Satin · rich berry'],['Parfait Amour','#8A6FA0','Satin · dusty violet']],
+ svg:'<svg viewBox="0 0 200 200"><rect x="12" y="30" width="176" height="140" rx="26" fill="#3B1F2B"/><circle class="c" cx="100" cy="100" r="54"/><circle cx="82" cy="82" r="7" fill="#fff" fill-opacity=".45"/><circle cx="118" cy="70" r="4" fill="#fff" fill-opacity=".4"/><circle cx="120" cy="116" r="3" fill="#fff" fill-opacity=".35"/></svg>'},
+{id:'skin',t:'Foundation',fin:'STUDIO FIX FLUID · SHADE MATCH',sh:[['NC15','#EBC3A1','Light · neutral-warm undertone'],['NC30','#D9A47E','Light-medium · golden'],['NC42','#B87E58','Medium-deep · golden'],['NW45','#8A5A3E','Deep · rosy'],['NW47','#7A4D36','Deep · rosy, richer'],['NC50','#6E452F','Deep · golden'],['NW53','#5E3A29','Very deep · rosy'],['NW55','#4A2E22','Deepest · rosy']],
+ svg:'<svg viewBox="0 0 200 240"><rect x="80" y="14" width="40" height="40" rx="8" fill="#D4A373"/><rect x="60" y="54" width="80" height="170" rx="20" fill="#fff" fill-opacity=".7" stroke="#F2B6BF" stroke-width="2"/><rect class="c" x="66" y="112" width="68" height="106" rx="14"/><rect x="74" y="140" width="52" height="32" rx="6" fill="#fff" fill-opacity=".55"/></svg>'}
+];
+$('#studios').innerHTML=ST.map(function(s){return '<div class="studio" id="'+s.id+'"><div class="stage rv"><div class="wash"></div><div class="ring"></div>'+s.svg+'</div><div class="info rv"><h2>'+s.t+'</h2><div class="fin">'+s.fin+'</div><div class="sname"></div><div class="sdesc"></div><div class="shades" role="group" aria-label="'+s.t+' shades">'+s.sh.map(function(h,i){return '<button class="sh" type="button" style="--sc:'+h[1]+'" aria-label="'+h[0]+'" aria-pressed="false" data-i="'+i+'"></button>'}).join('')+'</div></div></div>'}).join('');
+function pick(s,i,first){
+  var el=$('#'+s.id),d=s.sh[i],stg=el.querySelector('.stage'),pr=stg.querySelector('svg'),n=el.querySelector('.sname');
+  el.style.setProperty('--c',d[1]);$('#t-'+s.id).style.background=d[1];
+  [].forEach.call(el.querySelectorAll('.sh'),function(b,k){b.setAttribute('aria-pressed',k===i)});
+  n.textContent=d[0];el.querySelector('.sdesc').textContent=d[2];
+  if(g&&!first){
+    gsap.fromTo(pr,{scale:.86,rotate:-5},{scale:1,rotate:0,duration:1.1,ease:'elastic.out(1,.5)'});
+    gsap.fromTo(stg.querySelector('.ring'),{scale:1,opacity:.8},{scale:5,opacity:0,duration:1.1,ease:'expo.out'});
+    gsap.from(n,{y:18,opacity:0,duration:.7,ease:'expo.out'});
+    for(var k=0;k<6;k++){var sp=document.createElement('span');sp.className='spark';sp.innerHTML=SP;sp.style.cssText='left:50%;top:50%;width:16px;height:16px;color:'+d[1];stg.appendChild(sp);
+      gsap.to(sp,{x:(Math.random()-.5)*300,y:(Math.random()-.5)*300,rotate:180,opacity:0,duration:1.2,ease:'expo.out',onComplete:function(){this.targets()[0].remove()}})}
+  }
+}
+ST.forEach(function(s){
+  $('#'+s.id+' .shades').addEventListener('click',function(e){var b=e.target.closest('.sh');if(b)pick(s,+b.dataset.i)});
+  pick(s,0,true);
+});
+
+/* ---------- full shelf ---------- */
+var cats=[['all','All'],['skin','Skin'],['eyes','Eyes'],['lips','Lips'],['cheeks','Cheeks'],['brows','Brows'],['tools','Tools']];
+var P=[['Studio Fix Fluid','skin','Foundation · matte-natural','#D9A47E'],['Studio Radiance Serum Foundation','skin','Foundation · radiant','#C58A62'],['Pro Longwear Concealer','skin','Concealer · full cover','#B87E58'],['Prep + Prime Fix+','skin','Setting mist · hydrating','#F3D9B8'],['Studio Fix Powder Plus','skin','Powder foundation','#C99568'],['Strobe Cream','skin','Primer · luminous','#F0C9A0'],
+['Eye Shadow Singles','eyes','Shadow · satin, matte, frost','#8A6A5E'],['Pro Palette Eye Shadow','eyes','Refillable palette','#C96F86'],['Haute & Naughty Lash','eyes','Mascara · volume','#2B1D18'],['Powerkohl Eye Pencil','eyes','Eyeliner · smudge-proof','#3B2A26'],['Technakohl Liner','eyes','Eyeliner · intense','#1C1411'],['Pigment','eyes','Loose pigment · metallic','#D4A373'],
+['Ruby Woo','lips','Lipstick · retro matte','#9E1B24'],['Velvet Teddy','lips','Lipstick · matte nude','#B8705E'],['Whirl','lips','Lipstick · creme rosy brown','#A5675F'],['Diva','lips','Lipstick · matte deep berry','#6B1A2E'],['Powder Kiss','lips','Lipstick · soft matte','#C0675A'],['Lip Pencil','lips','Liner · defining','#8A4A3A'],['Lipglass','lips','Gloss · high shine','#E59A9A'],
+['Powder Blush','cheeks','Blush · sheer to bold','#E58FA0'],['Hyper Real Glow','cheeks','Highlighter · glow','#E6B98A'],['Mineralize Skinfinish','cheeks','Finishing powder','#D4A373'],
+['Pro Brow Definer','brows','Pencil · precise','#4A3228'],['Eye Brows','brows','Pencil · defined','#3A2A22'],['Brow Set','brows','Gel · hold','#8A6A55'],
+['Foundation Brush','tools','Brush · seamless base','#C96F86'],['Blush Brush','tools','Brush · soft blend','#E58FA0'],['Eye Shadow Brush','tools','Brush · lid and crease','#D4A373'],['Lip Brush','tools','Brush · precise color','#B0305A']];
+var A=$('#areas'),G=$('#grid'),C=$('#count');
+A.innerHTML=cats.map(function(c){return '<button class="area" type="button" data-k="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1].toUpperCase()+'</button>'}).join('');
+G.innerHTML=P.map(function(p){return '<article class="card" data-k="'+p[1]+'" style="--c:'+p[3]+'" tabindex="0"><span class="sw"></span><span class="tag">'+p[1].toUpperCase()+'</span><h3>'+p[0].replace(/&/g,'&amp;')+'</h3><p>'+p[2]+'</p></article>'}).join('');
+function show(k,first){
+  var n=0;[].forEach.call(G.children,function(c){var m=k==='all'||c.dataset.k===k;c.hidden=!m;if(m)n++});
+  [].forEach.call(A.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+  C.textContent=n+' PRODUCTS';
+  /* clear only transform/opacity so each card keeps its own --c color */
+  if(g&&!first)gsap.from(G.querySelectorAll('.card:not([hidden])'),{y:36,opacity:0,scale:.94,duration:.9,stagger:.04,ease:'expo.out',clearProps:'transform,opacity'});
+}
+A.addEventListener('click',function(e){var b=e.target.closest('.area');if(b)show(b.dataset.k)});
+G.addEventListener('click',function(e){var c=e.target.closest('.card');if(c)c.classList.toggle('on')});
+G.addEventListener('keydown',function(e){var c=e.target.closest('.card');if(c&&e.key==='Enter')c.classList.toggle('on')});
+show('all',true);
+
+
+if(!g)return;
+gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero',{clipPath:'inset(8% 8% 8% 8% round 40px)',duration:1.6,ease:'expo.out'});
+gsap.from('#film',{scale:1.15,duration:2.4,ease:'expo.out'});
+gsap.from('.hl .ln>span',{yPercent:110,rotate:3,duration:1.4,stagger:.15,delay:.3,ease:'expo.out'});
+gsap.from('.fade',{opacity:0,y:18,duration:1.2,stagger:.14,delay:.8,ease:'expo.out'});
+gsap.utils.toArray('.hero .spark').forEach(function(s,i){gsap.to(s,{y:-18,rotate:90,scale:1.3,duration:2+i*.6,repeat:-1,yoyo:true,ease:'sine.inOut'})});
+gsap.to('#film',{yPercent:12,scale:1.1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-in',{y:-60,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.utils.toArray('.rv').forEach(function(el){gsap.from(el,{y:60,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+gsap.utils.toArray('.stage svg').forEach(function(s){gsap.from(s,{scale:.7,rotate:-8,duration:1.6,ease:'elastic.out(1,.6)',scrollTrigger:{trigger:s,start:'top 85%'}})});
+ScrollTrigger.create({trigger:'.looks',start:'top 70%',end:'bottom top',toggleClass:{targets:'#tray',className:'on'}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NHY Imported — Fine Spirits & Wine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--obs:#0B0D0E;--ali:#F8F7F4;--gold:#C89B3C;--bur:#5C1A24;--mut:#8a857b;
+--serif:'Cormorant Garamond','Playfair Display',Georgia,serif;--sans:'Montserrat',Inter,system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--sans);background:var(--ali);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit}
+h1,h2,h3{font-family:var(--serif);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#121212;padding:13px 26px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{box-shadow:0 0 24px rgba(200,155,60,.5)}
+.btn.ghost{background:transparent;color:#fff}.btn.ghost:hover{background:rgba(200,155,60,.15)}
+.btn.sm{padding:9px 14px;font-size:11px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--obs);z-index:60}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--obs);color:#fff;border-bottom:1px solid #2a2a2a}
+.logo img {
+  display: block;
+  height: 60px; 
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+
+#age .logo img {
+  height: 60px; 
+  margin: 0 auto;
+}
+.nav{display:flex;align-items:center;gap:20px;padding:14px 0}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search input{width:100%;padding:11px 16px;background:#1b1b1b;border:1px solid #333;color:#fff;border-radius:2px}
+.search input:focus{outline:none;border-color:var(--gold)}
+#sdrop{position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.35);display:none;z-index:70;max-height:340px;overflow:auto}
+.sr{display:flex;align-items:center;gap:12px;padding:8px 12px;cursor:pointer;border-bottom:1px solid #eee}
+.sr:hover{background:#f3efe4}.sr .pic{width:34px;flex:none;font-size:0}.sr .pic span{display:none}
+#cats{background:#161616;border-bottom:1px solid #2a2a2a;overflow-x:auto;white-space:nowrap}
+#cats .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+.cat{background:none;border:1px solid transparent;color:#ccc;padding:8px 16px;cursor:pointer;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.cat:hover,.cat.on{color:var(--gold);border-color:var(--gold)}
+/* image slots: aspect 3:4; drop a transparent PNG/WebP in via the IMG map in the script */
+.pic{aspect-ratio:3/4;background:linear-gradient(#f1eee6,#fff);display:grid;place-items:center;overflow:hidden;color:#b5ae9c;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;border:1px dashed #d8d2c0}
+.pic img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
+.dark .pic,.hero .pic{background:#1a1a1a;border-color:#3a3a3a;color:#777}
+.card:hover .pic img,.mini:hover .pic img{transform:scale(1.03)}
+.hero{background:radial-gradient(ellipse at 75% 40%,#3a2a0e 0%,var(--obs) 60%);color:#fff;padding:80px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:.3em;font-size:11px;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:14px 0 18px;font-weight:600}
+.hero p{color:#c9c5ba;max-width:480px;line-height:1.7}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .pic{max-width:340px;justify-self:center;width:100%;max-height:440px}
+section{padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px;flex-wrap:wrap;gap:10px}
+.sh h2{font-size:clamp(30px,4vw,44px)}
+.dark{background:var(--obs);color:#fff}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:10px;padding:3px 8px;letter-spacing:.1em;text-transform:uppercase}
+.meta{font-size:12px;color:var(--mut)}
+/* brand houses */
+.houses{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;border-top:1px solid #2c2c2c;border-bottom:1px solid #2c2c2c;padding:16px 0}
+.house{background:none;border:1px solid #333;color:#e8e4d8;padding:14px 22px;cursor:pointer;font-family:var(--serif);font-size:22px;letter-spacing:.14em;text-transform:uppercase;transition:.25s;text-align:left}
+.house small{display:block;font:500 9px var(--sans);letter-spacing:.15em;color:var(--gold);margin-top:3px}
+.house:hover,.house.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px rgba(200,155,60,.2)}
+.spot{display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:start}
+.spot h3{font-size:38px;color:var(--gold);margin:8px 0 12px}.spot p{color:#bdb8ac;line-height:1.7}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini{cursor:pointer}.mini b{display:block;font-family:var(--serif);font-size:16px;margin-top:8px;line-height:1.15}
+/* signature reserves */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:520px;border:1px solid #2c2c2c}
+.ed{padding:44px;background:linear-gradient(160deg,#241a08,#0f0f0f);display:flex;flex-direction:column;justify-content:center}
+.ed h2{font-size:clamp(34px,4vw,52px);margin:10px 0 18px}
+.ed ul{list-style:none;padding:0;margin:0 0 26px}
+.ed li{padding:14px 0;border-bottom:1px solid #333;cursor:pointer}.ed li:hover b{color:var(--gold)}
+.ed li b{font-family:var(--serif);font-size:24px;display:block}.ed li span{color:#aaa;font-size:13px}
+.car{background:#141414;padding:30px;position:relative;overflow:hidden}
+.trk{display:flex;transition:transform .45s}
+.rc{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.rc h3{font-size:30px;margin:10px 0 4px;line-height:1.05}
+.rc .btn{margin:14px 8px 0 0}
+.cnav{display:flex;gap:10px;align-items:center;margin-top:20px}
+.cnav button{width:38px;height:38px;border:1px solid #444;background:none;color:var(--gold);cursor:pointer;font-size:18px}
+.cnav button:hover{border-color:var(--gold)}
+.dots{display:flex;gap:6px;margin-left:auto}.dots i{width:22px;height:3px;background:#444}.dots i.on{background:var(--gold)}
+/* catalog */
+.shop{display:grid;grid-template-columns:230px 1fr;gap:28px}
+.filters{align-self:start;position:sticky;top:130px}
+.filters label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.filters select{width:100%;padding:10px;border:1px solid #d8d4c8;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e7e3d8;padding:14px;position:relative;transition:.3s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--gold);box-shadow:0 0 28px rgba(200,155,60,.28)}
+.card .org{position:absolute;top:22px;left:22px;background:var(--obs);color:#fff;font-size:10px;padding:3px 7px;z-index:2}
+.card h3{font-size:21px;margin:12px 0 4px;line-height:1.15}
+.card .badge{align-self:flex-start;margin-top:10px;color:var(--bur);border-color:var(--bur)}
+.card .btn{margin-top:12px;text-align:center}
+.empty{padding:50px;text-align:center;color:var(--mut)}
+.clr{color:var(--gold);cursor:pointer;margin-left:8px;text-decoration:underline}
+.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.occ div{padding:34px 26px;border:1px solid #2c2c2c;background:linear-gradient(160deg,#1c1c1c,#101010);transition:.3s;cursor:pointer}
+.occ div:hover{border-color:var(--gold)}.occ h3{font-size:26px;color:var(--gold)}.occ p{color:#aaa;font-size:13px;line-height:1.6}
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.ws form{display:grid;gap:12px}
+.ws input,.ws select,.ws textarea{padding:12px;background:#171717;border:1px solid #333;color:#fff}
+.ws input:focus,.ws textarea:focus,.ws select:focus{outline:none;border-color:var(--gold)}
+.ws p{color:#bdb8ac;line-height:1.7}
+footer{background:#070808;color:#aaa;padding:50px 0 30px;font-size:13px;line-height:1.8}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+footer h4{font-family:var(--serif);color:var(--gold);font-size:20px;margin:0 0 8px}
+.fine{text-align:center;margin-top:30px;color:#777;font-size:12px;padding:0 20px}
+.zone{height:120px;border:1px solid #2a2a2a;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#0e0f10,#0e0f10 10px,#121415 10px,#121415 20px);margin-top:10px}
+#modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;background:rgba(0,0,0,.7);padding:16px}
+.mbox{background:#fff;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:260px 1fr;position:relative}
+.mbox .l{padding:20px;background:#f6f3ea}.mbox .r{padding:28px}
+.mbox h2{font-size:34px}.mbox dl{display:grid;grid-template-columns:80px 1fr;gap:6px 10px;margin:16px 0;font-size:14px}
+.mbox dt{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.1em;padding-top:2px}.mbox dd{margin:0}
+.x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;cursor:pointer;color:#555}
+.stock{color:#2d7a3e;font-size:13px;font-weight:600}
+#age{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 30%,#2e220b,var(--obs) 70%);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+#age .logo{font-size:44px}#age h2{font-size:34px;margin:26px 0 10px}#age p{color:#aaa;max-width:420px;margin:0 auto 24px;line-height:1.6}
+@media(max-width:860px){.hero .wrap,.ws,.mbox,.spot,.split,.rc{grid-template-columns:1fr}.hero .pic{max-width:220px}.shop{grid-template-columns:1fr}.filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.nav{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.four{grid-template-columns:repeat(2,1fr)}.ed{padding:30px 22px}.rc .pic{max-width:200px}}
+</style></head><body>
+
+<div id="age"><div><div class="logo"  style="img {
+  max-height: 11px;
+  
+  margin-right: 2px ; 
+}" ><img src="images/logo.png" alt="NHY Imported"></small></div>
+<h2>Are you of legal drinking age?</h2>
+<p>You must be 21 or older to enter. Please drink responsibly.</p>
+<button class="btn" id="yes">Yes, I’m of legal age</button>
+<p style="margin-top:18px;font-size:12px"><a href="https://www.google.com" style="color:#888">No, take me back</a></p></div></div>
+
+<header><div class="wrap nav">
+<a class="logo" href="index.html"><img src="images/logo.png" alt="NHY Imported"></a>
+<div class="search"><input id="q" placeholder="Search single malt, VSOP, brand…" autocomplete="off"><div id="sdrop"></div></div>
+<a class="btn sm" id="wa" target="_blank" rel="noopener" href="#">Enquire</a></div>
+<nav id="cats"><div class="wrap" id="catbar"></div></nav></header>
+
+<main id="top">
+<section class="hero"><div class="wrap"><div>
+<div class="eyebrow">Imported · Curated · Addis Ababa</div>
+<h1>The world’s finest spirits, poured locally.</h1>
+<p>NHY Imported brings rare whiskies, cognacs, champagnes and premium wines directly from the world’s great houses to your glass.</p>
+<div class="cta"><a class="btn" href="#shop">Explore Collection</a><a class="btn ghost" href="#wholesale">Wholesale & Events</a></div></div>
+<div id="heroPic"></div></div></section>
+
+<section class="dark" id="houses"><div class="wrap">
+<div class="sh"><h2>Official Brand Houses</h2><span class="meta">Select a house to explore its portfolio</span></div>
+<div class="houses" id="hbar"></div>
+<div class="spot" id="spot"></div></div></section>
+
+<section class="dark" style="padding-top:0"><div class="wrap">
+<div class="split">
+<div class="ed"><div class="eyebrow">NHY Signature Reserves</div><h2>Rare, aged & made for gifting</h2>
+<ul><li data-t="Whisky"><b>Rare & Aged Single Malts</b><span>Island, Speyside and Highland expressions.</span></li>
+<li data-t="Cognac & Brandy"><b>Duty-Free Exclusives</b><span>Travel-size formats for international travellers.</span></li>
+<li data-t="Wine & Champagne"><b>VIP Gift Sets</b><span>Champagne and cognac, ready to present.</span></li></ul>
+</div>
+<div class="car"><div style="overflow:hidden"><div class="trk" id="trk"></div></div>
+<div class="cnav"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button><div class="dots" id="dots"></div></div></div>
+</div></div></section>
+
+<section id="shop"><div class="wrap">
+<div class="sh"><h2>The Collection</h2><span class="meta" id="count"></span></div>
+<div class="shop"><aside class="filters">
+<label>Spirit type</label><select id="fT"></select>
+<label>Brand</label><select id="fB"></select>
+<label>Country of origin</label><select id="fC"></select>
+<label>Bottle size</label><select id="fS"><option value="">All sizes</option><option>750ml</option><option>1L</option></select>
+</aside><div class="grid" id="grid"></div></div></div></section>
+
+<section class="dark"><div class="wrap">
+<div class="sh"><h2>Curated Occasions</h2></div>
+<div class="occ" id="occ"></div></div></section>
+
+<section class="dark" id="wholesale" style="padding-top:0"><div class="wrap ws">
+<div><div class="eyebrow">NHY Wholesale & B2B</div><h2 style="font-size:44px;margin:10px 0 14px">Supplying hotels, lounges & events</h2>
+<p>Direct import supply, bulk volumes and dependable delivery for hospitality partners and event planners. Tell us what you need and our team will respond within one business day.</p></div>
+<form id="wf"><input required placeholder="Business name"><input required type="tel" placeholder="Phone / WhatsApp">
+<select><option>Hotel</option><option>Lounge / Bar</option><option>Restaurant</option><option>Event planner</option></select>
+<textarea rows="3" placeholder="What are you looking for? (brands, quantities, date)"></textarea>
+<button class="btn" type="submit">Send inquiry</button><span id="wm" style="color:var(--gold)"></span></form></div></section>
+</main>
+
+<footer>
+   <style>
+  .zone {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  .zone iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 0;
+  }
+</style>
+   <div class="wrap">
+<div><h4>NHY Imported</h4>Jacros,Addis Ababa, Ethiopia<br>Mon–Sat 9:00–21:00 · Sun 12:00–20:00
+   <div class="zone" >
+  <iframe
+    src="https://maps.google.com/maps?q=NHY%20Exclusively%20Diagio%20XQWP%2BMG4%20Addis%20Ababa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Location Map">
+  </iframe>
+</div></div>
+<div><h4>Visit & delivery</h4>Visit us in store, or ask about delivery within Addis Ababa.<br>Hotel, lounge and event supply on request.</div>
+<div><h4>Contact</h4><a class="btn sm" id="wa2" target="_blank" rel="noopener" href="#">WhatsApp us</a><br><br>Phone: +251 900 000 000</div></div>
+<div class="fine">Please drink responsibly. Alcohol is not for sale to persons under 21 or to anyone who appears intoxicated.<br>© 2026 NHY Imported</div></footer>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ===== ADD YOUR PHOTOS HERE =====
+   Map a product id to an image path/URL (transparent PNG or WebP, 3:4 ratio works best).
+   Example:  jwblue:"images/jw-blue.webp",  hero:"images/hero-bottle.webp"   */
+const IMG={hero: "images/hero.jpg",
+  jwblue: "images/jwbl.jpg",
+  jwblack: "images/jwb.jpg",
+  singleton: "images/singleton.jpg",
+ talisker: "images/taliskr.jpg",
+ jwdb: "images/jwdb.jpg",
+ jwgold: "images/jwg.jpg",
+ jwred: "images/jwred.jpg",
+ ciroc: "images/ciroc.jpg",
+ smirnoff: "images/smirnof.jpg",
+ tanq: "images/tanquary.jpg",
+ gordons: "images/gordondry.jpg",
+ baileys: "images/bileys.jpg",
+ morgan: "images/morgan.jpg",
+ cxo: "images/cxo.jpg",
+ cvsop: "images/cvsop.webp",
+ champ: "images/brut.jpg",
+ wine: "images/cabernet.webp"
+
+};
+const WA="251900000000";
+/* id, name, brand, type, country, size, abv, profile tag, nose, palate, finish, serve, diageo? */
+const P=[
+["jwblue","Johnnie Walker Blue Label","Johnnie Walker","Whisky","Scotland","750ml",40,"Rare & Silky","Dark chocolate, hazelnut","Honey, sherry, gentle smoke","Very long and smooth","Neat, as a gift or a celebration",1],
+["jwblack","Johnnie Walker Black Label","Johnnie Walker","Whisky","Scotland","1L",40,"Smoky & Rich","Dried fruit, vanilla","Smooth, smoky, fruity","Long and warming","Neat, or with soda and ice",1],
+["singleton","The Singleton","The Singleton","Whisky","Scotland","750ml",40,"Smooth & Fruity","Orchard fruit, toffee","Soft oak, honey","Mellow and sweet","Neat or with a splash of water",1],
+["talisker","Talisker","Talisker","Whisky","Scotland","750ml",45.8,"Maritime & Peppery","Sea salt, smoke","Pepper, malt, citrus","Warm and lingering","Neat; pair with oysters",1],
+["jwdb","Johnnie Walker Double Black","Johnnie Walker","Whisky","Scotland","750ml",40,"Intense Smoke","Peat smoke, spice","Deep smoke, dark fruit","Long and smoky","Neat or over ice",1],
+["jwgold","Johnnie Walker Gold Label Reserve","Johnnie Walker","Whisky","Scotland","750ml",40,"Honeyed & Creamy","Honey, orchard fruit","Creamy, light smoke","Smooth and sweet","Neat or with a little water",1],
+["jwred","Johnnie Walker Red Label","Johnnie Walker","Whisky","Scotland","1L",40,"Bold & Spicy","Citrus, spice","Peppery, vibrant","Short and lively","With cola or soda",1],
+["ciroc","Cîroc","Cîroc","Vodka & Gin","France","750ml",40,"Smooth & Fruity","Fresh grape, citrus","Silky, lightly sweet","Clean and crisp","Chilled, or in cocktails",1],
+["smirnoff","Smirnoff No. 21","Smirnoff","Vodka & Gin","Russia","1L",40,"Clean & Crisp","Neutral, grain","Smooth","Crisp","Martini, mule or with tonic",1],
+["tanq","Tanqueray London Dry","Tanqueray","Vodka & Gin","England","750ml",47.3,"Juniper & Dry","Juniper, citrus peel","Coriander, liquorice","Dry, crisp","Gin & tonic with lime",1],
+["gordons","Gordon’s London Dry","Gordon’s","Vodka & Gin","England","1L",37.5,"Classic & Fresh","Juniper, lemon","Crisp botanicals","Clean and dry","Gin & tonic with a slice of lemon",1],
+["baileys","Baileys Original Irish Cream","Baileys","Liqueurs & Rum","Ireland","750ml",17,"Creamy & Sweet","Cream, cocoa","Vanilla, coffee","Soft and sweet","Over ice or in coffee",1],
+["morgan","Captain Morgan Original Spiced Gold","Captain Morgan","Liqueurs & Rum","Caribbean","1L",35,"Spiced & Warm","Vanilla, spice","Caramel, cinnamon","Warm and smooth","With cola and lime",1],
+["cxo","Cognac XO","Cognac House","Cognac & Brandy","France","750ml",40,"Smooth & Oak","Candied orange, cedar","Dried fig, nutmeg","Very long, velvety","Neat in a tulip glass",0],
+["cvsop","Cognac VSOP","Cognac House","Cognac & Brandy","France","750ml",40,"Floral & Round","Floral, light oak","Stone fruit, honey","Elegant, smooth","Sip after dinner",0],
+["champ","Brut Champagne","Champagne House","Wine & Champagne","France","750ml",12,"Fresh & Toasty","Brioche, green apple","Fine bubbles, citrus","Crisp and chalky","Celebrations, oysters",0],
+["wine","Cabernet Sauvignon","Wine Cellar","Wine & Champagne","Chile","750ml",13.5,"Rich & Smooth","Blackcurrant, cedar","Plum, soft tannins","Medium, smooth","Grilled red meat",0]];
+const H=[
+{k:"diageo",n:"Diageo",sub:"Official Partner — 5× Best Performer",story:"NHY has been named Diageo’s Best Performer of the Year five years in a row. Through this partnership NHY brings Johnnie Walker, The Singleton, Talisker, Cîroc, Smirnoff, Tanqueray, Gordon’s, Baileys and Captain Morgan to Ethiopia.",t:p=>p[12]},
+{k:"cognac",n:"Cognac Houses",sub:"French heritage",story:"Aged in French oak and blended for depth, our cognacs range from floral VSOP to velvety XO — made for slow evenings, VIP gifting and fine dining.",t:p=>p[3]=="Cognac & Brandy"},
+{k:"champagne",n:"Champagne Houses",sub:"Celebration",story:"Fine champagnes and wines selected for toasts, weddings and corporate events, available to hotels and hospitality partners.",t:p=>p[3]=="Wine & Champagne"},
+{k:"gin",n:"Gin Houses",sub:"London Dry",story:"Classic juniper-led London Dry gins for the perfect gin & tonic and for cocktail menus in lounges and hotels.",t:p=>/Gin|Tanqueray|Gordon/.test(p[1]+p[2])}];
+const RES=[["jwblue","750ml"],["talisker","1L Travel Exclusive"],["cxo","750ml"]];
+const OCC=[["Gifting & VIP","Cognac XO, single malts and champagne.","Cognac & Brandy"],["Corporate & Events","Cases for receptions, launches and galas.","Wine & Champagne"],["Cocktail Essentials","Gin, vodka, liqueurs and rum.","Vodka & Gin"],["New Arrivals","The latest bottles to land at NHY.","Whisky"]];
+const TYPES=["All","Whisky","Vodka & Gin","Cognac & Brandy","Wine & Champagne","Liqueurs & Rum"];
+const $=id=>document.getElementById(id),byId=id=>P.find(p=>p[0]==id);
+const pic=id=>`<div class="pic">${IMG[id]?`<img src="${IMG[id]}" alt="" loading="lazy">`:`<span>Add photo<br>${id}</span>`}</div>`;
+const abv=p=>p[6]?" · "+p[6]+"% ABV":"";
+const enq=n=>`https://wa.me/${WA}?text=`+encodeURIComponent("Hello NHY Imported, I’d like to enquire about "+n);
+const st={t:"All",b:"",c:"",s:"",h:""};
+const uniq=i=>[...new Set(P.map(p=>p[i]))].sort();
+const opts=(el,a,l)=>el.innerHTML=`<option value="">${a}</option>`+l.map(x=>`<option>${x}</option>`).join("");
+opts($("fT"),"All types",TYPES.slice(1));opts($("fB"),"All brands",uniq(2));opts($("fC"),"All countries",uniq(4));
+$("catbar").innerHTML=TYPES.map(t=>`<button class="cat" data-t="${t}">${t}</button>`).join("");
+$("occ").innerHTML=OCC.map(o=>`<div data-t="${o[2]}"><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join("");
+$("heroPic").innerHTML=pic("hero");
+$("wa").href=$("wa2").href="https://wa.me/"+WA;
+function render(){
+ const hs=H.find(h=>h.k==st.h);
+ const L=P.filter(p=>(st.t=="All"||p[3]==st.t)&&(!st.b||p[2]==st.b)&&(!st.c||p[4]==st.c)&&(!st.s||p[5]==st.s)&&(!hs||hs.t(p)));
+ $("grid").innerHTML=L.length?L.map(p=>`<div class="card" data-i="${p[0]}"><span class="org">${p[4]}</span>${pic(p[0])}<span class="badge">${p[7]}</span><h3>${p[1]}</h3><div class="meta">${p[5]}${abv(p)}</div><a class="btn sm" target="_blank" rel="noopener" href="${enq(p[1])}">Enquire</a></div>`).join(""):`<div class="empty">No bottles match these filters.</div>`;
+ $("count").innerHTML=L.length+" bottles"+(hs?` · ${hs.n}<span class="clr" id="clr">clear</span>`:"");
+ $("fT").value=st.t=="All"?"":st.t;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("on",b.dataset.t==st.t));
+ const c=$("clr");if(c)c.onclick=()=>{st.h="";render()};
+}
+function go(t){st.t=t;st.h="";render();$("shop").scrollIntoView()}
+document.querySelectorAll(".cat,.occ div,.ed li").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("fT").onchange=e=>{st.t=e.target.value||"All";render()};
+$("fB").onchange=e=>{st.b=e.target.value;render()};$("fC").onchange=e=>{st.c=e.target.value;render()};$("fS").onchange=e=>{st.s=e.target.value;render()};
+/* brand houses */
+$("hbar").innerHTML=H.map(h=>`<button class="house" data-h="${h.k}">${h.n}<small>${h.sub}</small></button>`).join("");
+function house(k){const h=H.find(x=>x.k==k);
+ document.querySelectorAll(".house").forEach(b=>b.classList.toggle("on",b.dataset.h==k));
+ $("spot").innerHTML=`<div><span class="badge">${h.sub}</span><h3>${h.n}</h3><p>${h.story}</p><a class="btn" href="#shop" data-all="${k}">Shop All ${h.n.replace(" Houses","")}</a></div><div class="four">${P.filter(h.t).slice(0,4).map(p=>`<div class="mini" data-i="${p[0]}">${pic(p[0])}<b>${p[1]}</b><span class="meta">${p[5]}</span></div>`).join("")}</div>`;
+ document.querySelector("[data-all]").onclick=e=>{e.preventDefault();st={t:"All",b:"",c:"",s:"",h:k};render();$("shop").scrollIntoView()}}
+document.querySelectorAll(".house").forEach(b=>b.onclick=()=>house(b.dataset.h));house("diageo");
+/* signature carousel */
+let ci=0;
+$("trk").innerHTML=RES.map(([id,sz])=>{const p=byId(id);return `<div class="rc">${pic(id)}<div><span class="badge">${p[7]}</span><h3>${p[1]}</h3><div class="meta">${sz}${abv(p)}</div><p style="color:#aaa;font-size:13px;line-height:1.6">${p[8]}.</p><button class="btn sm" data-i="${id}">Quick View</button><a class="btn ghost sm" target="_blank" rel="noopener" href="${enq(p[1])}">Enquire</a></div></div>`}).join("");
+$("dots").innerHTML=RES.map(()=>"<i></i>").join("");
+function slide(n){ci=(n+RES.length)%RES.length;$("trk").style.transform=`translateX(-${ci*100}%)`;document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i==ci))}
+$("pv").onclick=()=>slide(ci-1);$("nx").onclick=()=>slide(ci+1);slide(0);
+/* quick view */
+function detail(id){const p=byId(id);$("mbox").innerHTML=`<button class="x" id="mx">×</button><div class="l">${pic(id)}</div><div class="r"><span class="badge">${p[4]}</span><h2>${p[1]}</h2><div class="meta">${p[2]} · ${p[5]}${abv(p)} · ${p[7]}</div><dl><dt>Nose</dt><dd>${p[8]}</dd><dt>Palate</dt><dd>${p[9]}</dd><dt>Finish</dt><dd>${p[10]}</dd><dt>Serve</dt><dd>${p[11]}</dd></dl><p class="stock">● Available in store · Pickup on request</p><a class="btn" target="_blank" rel="noopener" href="${enq(p[1])}">Enquire on WhatsApp</a></div>`;
+ $("modal").style.display="grid";$("mx").onclick=()=>$("modal").style.display="none"}
+$("modal").onclick=e=>{if(e.target.id=="modal")$("modal").style.display="none"};
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.tagName=="A"&&t.classList.contains("btn")&&t.closest(".card"))return;
+ const c=t.closest("[data-i]");if(c&&!t.closest("#sdrop"))detail(c.dataset.i);
+ if(!t.closest(".search"))$("sdrop").style.display="none"});
+/* predictive search */
+$("q").oninput=e=>{const v=e.target.value.trim().toLowerCase(),d=$("sdrop");
+ if(!v){d.style.display="none";return}
+ const r=P.filter(p=>(p[1]+p[2]+p[3]+p[4]+p[7]).toLowerCase().includes(v)||(v=="single malt"&&/Singleton|Talisker/.test(p[1]))).slice(0,6);
+ d.innerHTML=r.length?r.map(p=>`<div class="sr" data-s="${p[0]}">${pic(p[0])}<span>${p[1]}<br><small class="meta">${p[2]} · ${p[5]}</small></span></div>`).join(""):`<div class="sr">No results</div>`;
+ d.style.display="block";d.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{d.style.display="none";detail(el.dataset.s)})};
+$("wf").onsubmit=e=>{e.preventDefault();$("wm").textContent="Thank you — our wholesale team will be in touch.";e.target.reset()};
+try{if(localStorage.getItem("nhyAge")==="1")$("age").style.display="none"}catch(e){}
+$("yes").onclick=()=>{$("age").style.display="none";try{localStorage.setItem("nhyAge","1")}catch(e){}};
+render();
+</script></body></html>

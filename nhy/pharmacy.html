@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NHY Pharmacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+ <link href="../nhy/assets/img/favicon.png" rel="icon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--surface:#fff;--ink:#12302b;--muted:#51655f;--green:#0f3b34;--on-green:#eaf2ef;--brass:#9a7437;--line:#d5dfdb;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1b18;--surface:#13282a;--ink:#e6efec;--muted:#9bb0aa;--green:#06120f;--on-green:#e6efec;--brass:#d2ab63;--line:#24413b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1b18;--surface:#13282a;--ink:#e6efec;--muted:#9bb0aa;--green:#06120f;--on-green:#e6efec;--brass:#d2ab63;--line:#24413b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo img {
+  display: block;
+  height: 60px; 
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding:84px 0 96px}
+h1{font:500 clamp(44px,6vw,76px)/1.02 var(--serif);margin:0 0 24px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 32px}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);border:0;padding:14px 26px;border-radius:2px;font:600 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brass);color:#fff}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink);margin-left:12px}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+/* prescription label */
+.label{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--green);padding:28px;box-shadow:0 18px 40px -24px rgba(15,59,52,.45);transform:rotate(1deg)}
+.label h2{font:600 26px/1.1 var(--serif);margin:0 0 4px}
+.label p.s{margin:0 0 20px;color:var(--muted);font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:16px}
+.label label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
+.label input,.label select{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--sans);border-radius:2px}
+.label .btn{width:100%;margin-top:22px}
+.ok{display:none;text-align:center;padding:36px 0}
+.ok strong{font:600 28px var(--serif);display:block;margin-bottom:8px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2.t{font:500 clamp(34px,4vw,48px)/1.1 var(--serif);margin:0 0 40px;max-width:14em}
+.row{display:grid;grid-template-columns:260px 1fr auto;gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font:600 26px/1.2 var(--serif);margin:0}
+.row p{margin:0;color:var(--muted);max-width:36em}
+.row span{font-size:14px;color:var(--brass);font-weight:600}
+.about{background:var(--green);color:var(--on-green);border:0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about h2.t{margin:0}
+.about p{margin:0 0 16px;opacity:.88}
+.visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.visit h3{font:600 24px var(--serif);margin:0 0 10px}
+.visit p{margin:0;color:var(--muted)}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;color:var(--muted)}
+.visit dt{color:var(--ink)}.visit dd{margin:0}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font-weight:600;font-size:15px}
+.visit .status{margin:0 0 14px;color:var(--ink)}
+.status i{width:10px;height:10px;border-radius:50%;background:#b3402e;flex:none}
+.status.open i{background:#2f9e63;animation:pl 2s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(47,158,99,.55)}100%{box-shadow:0 0 0 9px rgba(47,158,99,0)}}
+@media(prefers-reduced-motion:reduce){.status.open i{animation:none}}
+.hrs{list-style:none;margin:0;padding:0;color:var(--muted)}
+.hrs li{display:flex;justify-content:space-between;gap:20px;padding:6px 10px;margin:0 -10px;border-left:3px solid transparent}
+.hrs li.today{color:var(--ink);font-weight:600;background:var(--surface);border-left-color:var(--brass)}
+section.mapsec{border-top:0;padding-top:0}
+.map{position:relative;min-height:380px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;text-align:center;padding:32px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .ph{max-width:34em;color:var(--muted)}
+.map .ph strong{display:block;font:600 26px var(--serif);color:var(--ink);margin-bottom:8px}
+.mapbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:15px}
+.mapbar a{font-weight:600;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.about .wrap,.visit{grid-template-columns:1fr;gap:40px}.row{grid-template-columns:1fr;gap:8px}nav{display:none}.hero{padding:48px 0 64px}.label{transform:none}.btn.ghost{margin:12px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="index.html"><img src="images/logo.png" alt="NHY Imported"></a>
+<nav><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+<div>
+<h1>Careful medicine, from people who know your name.</h1>
+<p class="lede">NHY Pharmacy fills prescriptions, answers your questions, and keeps your family’s health on record, all with the time and attention it deserves.</p>
+<p class="status" id="st1" role="status"></p><br><a class="btn" href="#refill">Request a refill</a><a class="btn ghost" href="#visit">Find us</a>
+</div>
+
+<div class="label" id="refill">
+<form id="f">
+<h2>Refill request</h2>
+<p class="s">We’ll have it ready and let you know.</p>
+<label for="n">Patient name</label><input id="n" required autocomplete="name">
+<label for="p">Phone number</label><input id="p" type="tel" required autocomplete="tel">
+<label for="m">Medication</label><input id="m" required placeholder="As written on your prescription">
+<label for="w">Pickup</label>
+<select id="w"><option>Today</option><option>Tomorrow</option><option>Delivery to my address</option></select>
+<button class="btn" type="submit">Send request</button>
+</form>
+<div class="ok" id="ok" role="status"><strong>Request sent</strong><span id="msg"></span></div>
+</div>
+</div>
+</main>
+</div>
+
+<section id="services"><div class="wrap">
+<h2 class="t">What we do</h2>
+<div class="row"><h3>Prescriptions</h3><p>Accurate dispensing, clear labels, and a pharmacist who explains how and when to take each medicine.</p><span>Same day</span></div>
+<div class="row"><h3>Health advice</h3><p>Ask about interactions, side effects, or everyday ailments. Consultations are private and unhurried.</p><span>Walk in</span></div>
+<div class="row"><h3>Chronic care</h3><p>Ongoing support for diabetes, blood pressure, and long-term conditions, with reminders before each refill.</p><span>By arrangement</span></div>
+<div class="row"><h3>Home delivery</h3><p>Medicines brought to your door across the city, packed securely and handed to you directly.</p><span>On request</span></div>
+<div class="row"><h3>Wellness &amp; baby care</h3><p>Vitamins, skincare, mother and baby essentials, and first-aid supplies from trusted brands.</p><span>In store</span></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+<h2 class="t">A pharmacy built on trust.</h2>
+<div>
+<p>Medicine is personal. At NHY Pharmacy every prescription is checked twice, every question is answered plainly, and every customer is treated as a neighbour rather than a number.</p>
+<p>We source only from licensed suppliers and store everything to the standard your health depends on. If we don’t have what you need, we’ll find it.</p>
+</div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+<h2 class="t">Visit NHY Pharmacy</h2>
+<div class="visit">
+<div><h3>Address</h3><p>Addis Ababa, Ethiopia<br>Add street address here</p></div>
+<div><h3>Hours</h3><p class="status" id="st2" role="status"></p><ul class="hrs" id="hrs"></ul></div>
+<div><h3>Contact</h3><p>Phone: add number here<br>Email: add address here</p></div>
+</div>
+</div></section>
+
+<section class="mapsec">
+
+  <style>
+.map {
+  width: 100%;
+  height: 450px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+  </style>
+  <div class="wrap">
+
+    <div class="map" id="map">
+      <iframe
+        src="https://www.google.com/maps?q=NHY+Pharmacy+Addis+Ababa+Ethiopia&output=embed"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <div class="mapbar">
+      <span>Addis Ababa, Ethiopia</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=NHY+Pharmacy+Addis+Ababa"
+         target="_blank"
+         rel="noopener noreferrer">
+        Get directions
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 NHY Pharmacy</span><span>Always read the label and follow your pharmacist’s advice.</span></div></footer>
+
+<script>
+(function(){
+/* Opening hours in minutes after midnight, Addis Ababa time. Index 0 = Sunday. Use null for closed. */
+var H=[[540,1080],[480,1260],[480,1260],[480,1260],[480,1260],[480,1260],[480,1260]];
+var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MAP={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+function f(m){var h=Math.floor(m/60),n=m%60;return (h<10?'0':'')+h+':'+(n<10?'0':'')+n}
+function now(){
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Addis_Ababa',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  return {d:MAP[o.weekday],m:(+o.hour)*60+(+o.minute)};
+}
+function render(){
+  var t=now(),h=H[t.d],open=h&&t.m>=h[0]&&t.m<h[1],txt;
+  if(open){var left=h[1]-t.m;txt='Open now, closes at '+f(h[1])+(left<=60?' (soon)':'');}
+  else{
+    if(h&&t.m<h[0])txt='Closed, opens today at '+f(h[0]);
+    else{txt='Closed';for(var i=1;i<=7;i++){var d=(t.d+i)%7;if(H[d]){txt='Closed, opens '+(i===1?'tomorrow':D[d])+' at '+f(H[d][0]);break}}}
+  }
+  ['st1','st2'].forEach(function(id){var e=document.getElementById(id);e.className='status'+(open?' open':'');e.innerHTML='<i></i><span></span>';e.lastChild.textContent=txt});
+  var ul=document.getElementById('hrs'),html='';
+  [1,2,3,4,5,6,0].forEach(function(d){html+='<li'+(d===t.d?' class="today"':'')+'><span>'+D[d]+'</span><span>'+(H[d]?f(H[d][0])+'–'+f(H[d][1]):'Closed')+'</span></li>'});
+  ul.innerHTML=html;
+}
+render();setInterval(render,30000);
+/* Paste your Google Maps embed link (the src value) between the quotes. */
+var MAP_URL='';
+if(MAP_URL){var m=document.getElementById('map');m.innerHTML='';var fr=document.createElement('iframe');fr.src=MAP_URL;fr.title='NHY Pharmacy on Google Maps';fr.loading='lazy';fr.referrerPolicy='no-referrer-when-downgrade';fr.allowFullscreen=true;m.appendChild(fr);}
+})();
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var n=document.getElementById('n').value.split(' ')[0],w=document.getElementById('w').value.toLowerCase();
+document.getElementById('msg').textContent='Thank you, '+n+'. We’ll contact you shortly about your '+(w==='delivery to my address'?'delivery':'pickup '+w)+'.';
+this.style.display='none';document.getElementById('ok').style.display='block';
+});
+</script>
+</body>
+</html>
